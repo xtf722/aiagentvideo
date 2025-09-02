@@ -1,0 +1,248 @@
+identity:
+  name: aigenvideo
+  author: talon
+  label:
+    en_US: AI Gen Video
+    zh_Hans: AI视频生成
+    pt_BR: Geração de Vídeo AI
+
+description:
+  human:
+    en_US: Generate videos from text and image prompts using Volcano Engine's AI models
+    zh_Hans: 使用火山引擎AI模型根据文本和图像提示生成视频
+    pt_BR: Gere vídeos a partir de prompts de texto e imagem usando modelos AI do Volcano Engine
+  llm: Generate videos from text and image prompts using Volcano Engine's AI models
+
+parameters:
+  - name: model
+    type: string
+    required: true
+    label:
+      en_US: Model ID
+      zh_Hans: 模型ID
+      pt_BR: Model ID
+    human_description:
+      en_US: The Model ID or Endpoint ID to use for video generation
+      zh_Hans: 使用的模型ID或推理接入点ID,用于视频生成
+      pt_BR: O ID do modelo ou Endpoint ID a ser usado para geração de vídeo
+    llm_description: The Model ID or Endpoint ID to use for video generation
+    form: llm
+
+  - name: content
+    type: string
+    required: true
+    label:
+      en_US: Content
+      zh_Hans: 内容
+      pt_BR: Conteúdo
+    human_description:
+      en_US: Input information for model to generate video, supporting text and image information
+      zh_Hans: 输入给模型生成视频的信息，支持文本信息和图片信息
+      pt_BR: Informações de entrada para o modelo gerar vídeo, suportando informações de texto e imagem
+    llm_description: Input information for model to generate video, supporting text and image information
+    form: llm
+
+  - name: callback_url
+    type: string
+    required: false
+    label:
+      en_US: Callback URL
+      zh_Hans: 回调地址
+      pt_BR: URL de Callback
+    human_description:
+      en_US: Callback notification address for task results
+      zh_Hans: 本次生成任务结果的回调通知地址
+      pt_BR: Endereço de notificação de callback para resultados da tarefa
+    llm_description: Callback notification address for task results
+    form: llm
+
+  - name: resolution
+    type: string
+    required: false
+    default: "720p"
+    label:
+      en_US: Resolution
+      zh_Hans: 分辨率
+      pt_BR: Resolução
+    human_description:
+      en_US: Video resolution
+      zh_Hans: 视频分辨率
+      pt_BR: Resolução do vídeo
+    llm_description: Video resolution (480p, 720p, 1080p)
+    form: llm
+    options:
+      - value: "480p"
+        label:
+          en_US: "480p"
+          zh_Hans: "480p"
+          pt_BR: "480p"
+      - value: "720p"
+        label:
+          en_US: "720p"
+          zh_Hans: "720p"
+          pt_BR: "720p"
+      - value: "1080p"
+        label:
+          en_US: "1080p"
+          zh_Hans: "1080p"
+          pt_BR: "1080p"
+
+  - name: ratio
+    type: string
+    required: false
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 宽高比
+      pt_BR: Proporção de Aspecto
+    human_description:
+      en_US: Video aspect ratio
+      zh_Hans: 视频宽高比
+      pt_BR: Proporção de aspecto do vídeo
+    llm_description: Video aspect ratio
+    form: llm
+    options:
+      - value: "21:9"
+        label:
+          en_US: "21:9"
+          zh_Hans: "21:9"
+          pt_BR: "21:9"
+      - value: "16:9"
+        label:
+          en_US: "16:9"
+          zh_Hans: "16:9"
+          pt_BR: "16:9"
+      - value: "4:3"
+        label:
+          en_US: "4:3"
+          zh_Hans: "4:3"
+          pt_BR: "4:3"
+      - value: "1:1"
+        label:
+          en_US: "1:1"
+          zh_Hans: "1:1"
+          pt_BR: "1:1"
+      - value: "3:4"
+        label:
+          en_US: "3:4"
+          zh_Hans: "3:4"
+          pt_BR: "3:4"
+      - value: "9:16"
+        label:
+          en_US: "9:16"
+          zh_Hans: "9:16"
+          pt_BR: "9:16"
+      - value: "9:21"
+        label:
+          en_US: "9:21"
+          zh_Hans: "9:21"
+          pt_BR: "9:21"
+      - value: "keep_ratio"
+        label:
+          en_US: "Keep Ratio"
+          zh_Hans: "保持比例"
+          pt_BR: "Manter Proporção"
+      - value: "adaptive"
+        label:
+          en_US: "Adaptive"
+          zh_Hans: "自适应"
+          pt_BR: "Adaptativo"
+
+  - name: duration
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Duration
+      zh_Hans: 时长
+      pt_BR: Duração
+    human_description:
+      en_US: Video duration in seconds
+      zh_Hans: 生成视频时长，单位秒
+      pt_BR: Duração do vídeo em segundos
+    llm_description: Video duration in seconds (5, 10)
+    form: llm
+    options:
+      - value: 5
+        label:
+          en_US: "5 seconds"
+          zh_Hans: "5秒"
+          pt_BR: "5 segundos"
+      - value: 10
+        label:
+          en_US: "10 seconds"
+          zh_Hans: "10秒"
+          pt_BR: "10 segundos"
+
+  - name: framepersecond
+    type: number
+    required: false
+    label:
+      en_US: Frame Rate
+      zh_Hans: 帧率
+      pt_BR: Taxa de Quadros
+    human_description:
+      en_US: Frame rate (frames per second)
+      zh_Hans: 帧率，即一秒时间内视频画面数量
+      pt_BR: Taxa de quadros (quadros por segundo)
+    llm_description: Frame rate (16, 24)
+    form: llm
+    options:
+      - value: 16
+        label:
+          en_US: "16 fps"
+          zh_Hans: "16帧/秒"
+          pt_BR: "16 fps"
+      - value: 24
+        label:
+          en_US: "24 fps"
+          zh_Hans: "24帧/秒"
+          pt_BR: "24 fps"
+
+  - name: watermark
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Watermark
+      zh_Hans: 水印
+      pt_BR: Marca d'água
+    human_description:
+      en_US: Whether the generated video contains watermark
+      zh_Hans: 生成视频是否包含水印
+      pt_BR: Se o vídeo gerado contém marca d'água
+    llm_description: Whether the generated video contains watermark
+    form: llm
+
+  - name: seed
+    type: number
+    required: false
+    default: -1
+    label:
+      en_US: Seed
+      zh_Hans: 种子
+      pt_BR: Semente
+    human_description:
+      en_US: Seed integer for controlling randomness of generated content
+      zh_Hans: 种子整数，用于控制生成内容的随机性
+      pt_BR: Inteiro semente para controlar a aleatoriedade do conteúdo gerado
+    llm_description: Seed integer for controlling randomness of generated content
+    form: llm
+
+  - name: camerafixed
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Fixed Camera
+      zh_Hans: 固定摄像头
+      pt_BR: Câmera Fixa
+    human_description:
+      en_US: Whether to fix the camera
+      zh_Hans: 是否固定摄像头
+      pt_BR: Se deve fixar a câmera
+    llm_description: Whether to fix the camera
+    form: llm
+
+extra:
+  python:
+    source: tools/aigenvideo.py 

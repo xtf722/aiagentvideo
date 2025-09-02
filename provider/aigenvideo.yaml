@@ -1,0 +1,20 @@
+identity:
+  author: "talon"
+  name: "aigenvideo"
+  label:
+    en_US: "aigenvideo"
+    zh_Hans: "aigenvideo"
+    pt_BR: "aigenvideo"
+  description:
+    en_US: "AI video generation plugin based on Volcano Engine"
+    zh_Hans: "基于火山引擎的文生视频插件"
+    pt_BR: "Plugin de geração de vídeo AI baseado no Volcano Engine"
+  icon: "icon.svg"
+  tags:
+    - "videos"
+tools:
+  - tools/aigenvideo.yaml
+extra:
+  python:
+    source: provider/aigenvideo.py
+    entry: provider.aigenvideo.AigenvideoToolProvider
